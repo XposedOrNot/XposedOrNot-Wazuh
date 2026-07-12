@@ -1,0 +1,19 @@
+<!-- XposedOrNot integration: add inside <ossec_config> on the Wazuh manager.
+     Target the alert groups (or rule IDs) that carry email addresses in your
+     environment; keep the selection narrow to preserve API budget. -->
+<integration>
+  <name>custom-xposedornot</name>
+  <group>authentication_success,adduser,office365,gcp,aws</group>
+  <!-- Optional: XposedOrNot API key from console.xposedornot.com.
+       Omit the tag entirely to use the free keyless community API. -->
+  <!-- <api_key>YOUR_XON_API_KEY</api_key> -->
+  <alert_format>json</alert_format>
+</integration>
+
+<!-- Alternative: precise targeting by rule id
+<integration>
+  <name>custom-xposedornot</name>
+  <rule_id>5501,5715</rule_id>
+  <alert_format>json</alert_format>
+</integration>
+-->

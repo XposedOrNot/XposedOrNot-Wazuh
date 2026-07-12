@@ -1,0 +1,48 @@
+<!-- XposedOrNot rules. Copy to /var/ossec/etc/rules/xon_rules.xml
+     Rule IDs 100950-100999 are used; if they collide with your local rules,
+     renumber consistently (only if_sid references below need updating). -->
+<group name="xon,data_breach,">
+
+  <rule id="100950" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="integration">xposedornot</field>
+    <description>XposedOrNot integration events.</description>
+  </rule>
+
+  <rule id="100951" level="7">
+    <if_sid>100950</if_sid>
+    <field name="xon.breaches_count">\d+</field>
+    <description>XposedOrNot: email $(xon.email_masked) exposed in $(xon.breaches_count) data breach(es), latest $(xon.latest_year).</description>
+    <mitre>
+      <id>T1589.002</id>
+    </mitre>
+    <group>data_breach,gdpr_IV_35.7.d,</group>
+  </rule>
+
+  <rule id="100952" level="10">
+    <if_sid>100951</if_sid>
+    <field name="xon.password_risk_worst">plaintextpassword</field>
+    <description>XposedOrNot: breached email $(xon.email_masked) had passwords stored in PLAINTEXT — treat credentials as compromised.</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>data_breach,authentication_failures,</group>
+  </rule>
+
+  <rule id="100953" level="10">
+    <if_sid>100951</if_sid>
+    <field name="xon.breaches_count">^([5-9]|[1-9][0-9]+)$</field>
+    <description>XposedOrNot: email $(xon.email_masked) heavily exposed ($(xon.breaches_count) breaches) — elevated account-takeover risk.</description>
+    <group>data_breach,</group>
+  </rule>
+
+  <!-- Example escalation (disabled): breached email seen authenticating on a
+       critical asset. Enable and adapt if_group/hostname to your environment.
+  <rule id="100954" level="12">
+    <if_sid>100951</if_sid>
+    <hostname>critical-server</hostname>
+    <description>XposedOrNot: breached account authenticated on critical asset.</description>
+  </rule>
+  -->
+
+</group>

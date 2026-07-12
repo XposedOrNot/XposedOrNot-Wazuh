@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-07-12T10:05:00.000+0000",
+  "id": "1720778700.222333",
+  "rule": {"id": "91545", "level": 3, "description": "Office 365: UserLoggedIn.", "groups": ["office365"]},
+  "agent": {"id": "000", "name": "wazuh-manager"},
+  "data": {"office365": {"UserId": "User+Tag@Example.com", "Operation": "UserLoggedIn"}}
+}

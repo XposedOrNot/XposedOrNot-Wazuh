@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-07-12T10:00:00.000+0000",
+  "id": "1720778400.123456",
+  "rule": {"id": "5715", "level": 3, "description": "sshd: authentication success.", "groups": ["syslog", "sshd", "authentication_success"]},
+  "agent": {"id": "001", "name": "web-01", "ip": "10.0.0.5"},
+  "data": {"srcuser": "test@example.com", "srcip": "203.0.113.7"}
+}

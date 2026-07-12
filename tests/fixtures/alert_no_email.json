@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-07-12T10:15:00.000+0000",
+  "id": "1720779300.444555",
+  "rule": {"id": "5710", "level": 5, "description": "sshd: attempt with non-existent user.", "groups": ["sshd"]},
+  "agent": {"id": "001", "name": "web-01", "ip": "10.0.0.5"},
+  "data": {"srcip": "198.51.100.4", "srcuser": "root"}
+}

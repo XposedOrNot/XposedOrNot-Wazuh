@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-07-12T10:10:00.000+0000",
+  "id": "1720779000.333444",
+  "rule": {"id": "5902", "level": 8, "description": "New user added.", "groups": ["adduser"]},
+  "agent": {"id": "002", "name": "db-01", "ip": "10.0.0.9"},
+  "data": {"dpkg_log": "created account for new.hire@company.org with shell /bin/bash"}
+}
